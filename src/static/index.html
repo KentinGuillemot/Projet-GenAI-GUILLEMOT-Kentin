@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Council</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">⚖️</span>
+                    <h1>LLM Council</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="btn btn-icon" title="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button id="health-check" class="btn btn-secondary">
+                        <span class="status-dot"></span>
+                        Check Status
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Query Section -->
+            <section class="query-section">
+                <div class="section-header">
+                    <h2>Submit Your Query</h2>
+                    <p>Ask a question and let the council of AI models deliberate</p>
+                </div>
+                <div class="query-form">
+                    <textarea 
+                        id="query-input" 
+                        placeholder="Enter your question here... (e.g., What are the pros and cons of renewable energy?)"
+                        rows="4"
+                    ></textarea>
+                    <div class="query-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="include-review" checked>
+                            <span>Include Review Stage</span>
+                        </label>
+                        <button id="submit-query" class="btn btn-primary">
+                            <span class="btn-text">Start Council</span>
+                            <span class="btn-loader hidden">⏳</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workflow Progress -->
+            <section class="workflow-section hidden" id="workflow-section">
+                <div class="workflow-progress">
+                    <div class="workflow-step" data-step="1">
+                        <div class="step-indicator">
+                            <span class="step-number">1</span>
+                            <span class="step-check">✓</span>
+                        </div>
+                        <span class="step-label">First Opinions</span>
+                    </div>
+                    <div class="workflow-connector"></div>
+                    <div class="workflow-step" data-step="2">
+                        <div class="step-indicator">
+                            <span class="step-number">2</span>
+                            <span class="step-check">✓</span>
+                        </div>
+                        <span class="step-label">Review & Ranking</span>
+                    </div>
+                    <div class="workflow-connector"></div>
+                    <div class="workflow-step" data-step="3">
+                        <div class="step-indicator">
+                            <span class="step-number">3</span>
+                            <span class="step-check">✓</span>
+                        </div>
+                        <span class="step-label">Chairman Synthesis</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="results-section">
+                <!-- Stage 1: Council Responses -->
+                <div class="result-panel" id="stage1-panel">
+                    <div class="panel-header">
+                        <h3>📝 Stage 1: Council Responses</h3>
+                        <span class="panel-toggle">▼</span>
+                    </div>
+                    <div class="panel-content">
+                        <div class="tabs" id="response-tabs">
+                            <!-- Tabs will be generated dynamically -->
+                        </div>
+                        <div class="tab-content" id="response-content">
+                            <!-- Response content will be generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 2: Reviews -->
+                <div class="result-panel" id="stage2-panel">
+                    <div class="panel-header">
+                        <h3>🔍 Stage 2: Reviews & Rankings</h3>
+                        <span class="panel-toggle">▼</span>
+                    </div>
+                    <div class="panel-content">
+                        <div class="tabs" id="review-tabs">
+                            <!-- Review tabs will be generated dynamically -->
+                        </div>
+                        <div class="tab-content" id="review-content">
+                            <!-- Review content will be generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 3: Chairman Final Answer -->
+                <div class="result-panel chairman-panel" id="stage3-panel">
+                    <div class="panel-header">
+                        <h3>👨‍⚖️ Stage 3: Chairman's Final Answer</h3>
+                        <span class="panel-toggle">▼</span>
+                    </div>
+                    <div class="panel-content">
+                        <div class="chairman-response" id="chairman-response">
+                            <!-- Chairman response will be generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="result-panel metrics-panel" id="metrics-panel">
+                    <div class="panel-header">
+                        <h3>📊 Performance Metrics</h3>
+                        <span class="panel-toggle">▼</span>
+                    </div>
+                    <div class="panel-content">
+                        <div class="metrics-grid" id="metrics-grid">
+                            <!-- Metrics will be generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Model Status Modal -->
+        <div class="modal hidden" id="status-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Model Status</h3>
+                    <button class="btn-close" id="close-modal">×</button>
+                </div>
+                <div class="modal-body" id="model-status-list">
+                    <!-- Model status will be generated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
